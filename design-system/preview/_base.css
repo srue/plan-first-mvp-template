@@ -1,0 +1,11 @@
+@import url("../colors_and_type.css");
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; color: var(--fg-neutral-primary); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+body { padding: 20px; }
+.row { display: flex; gap: 12px; align-items: center; }
+.col { display: flex; flex-direction: column; gap: 8px; }
+.swatch { width: 56px; height: 56px; border-radius: 12px; border: 1px solid var(--line-neutral-normal); display: flex; flex-direction: column; justify-content: flex-end; padding: 6px; }
+.swatch small { font-size: 10px; line-height: 1; color: var(--fg-neutral-secondary); }
+.tok { font: 600 11px/1 var(--font-mono, ui-monospace, monospace); color: var(--fg-neutral-secondary); letter-spacing: 0.02em; }
+.label { font: 600 12px/1.2 var(--font-sans); color: var(--fg-neutral-secondary); letter-spacing: 0.025em; }
+.hex { font: 500 11px/1 var(--font-mono, ui-monospace, monospace); color: var(--fg-neutral-secondary); }

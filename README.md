@@ -56,14 +56,27 @@ MVP 빌드·배포가 끝나면 개발팀에 **세 가지**를 함께 전달하�
 .
 ├── .claude/
 │   └── settings.json         # ExitPlanMode 후 plan 자동 저장 hook
+├── design-system/            # Wanted Design System 스냅샷 (CC BY 4.0)
+│   ├── README.md             # 시스템 원칙·voice·토큰 네이밍 규칙
+│   ├── colors_and_type.css   # 컬러 토큰 + Pretendard JP type scale (CSS variable)
+│   ├── preview/              # 컴포넌트 specimen (buttons, inputs, cards, alerts...)
+│   ├── ui_kits/wanted-web/   # production-style 페이지 합성 예시
+│   ├── assets/               # 로고
+│   └── ATTRIBUTION.md        # 출처·라이선스
 ├── docs/
 │   └── plans/
 │       ├── _template.md      # plan 작성 템플릿 (PM/개발팀 공동 작성)
 │       └── <feature-slug>/
 │           └── plan.md       # 실제 요구사항 (자동 생성)
-├── CLAUDE.md                 # Claude Code 컨벤션
+├── CLAUDE.md                 # Claude Code 컨벤션 (디자인 시스템 사용 규칙 포함)
 └── README.md
 ```
+
+## 디자인 시스템
+
+페이지·UI를 만들 때 Claude Code는 항상 `design-system/` 폴더의 토큰과 규칙에 정렬해서 코드를 생성합니다 (자세한 규칙은 [CLAUDE.md](./CLAUDE.md#design-system) 참고). 임의 색·임의 spacing·임의 사이즈가 생기지 않으므로 일관된 UI를 빠르게 만들 수 있습니다.
+
+다른 디자인 시스템을 쓰고 싶다면 `design-system/` 폴더 내용을 교체하고 `CLAUDE.md`의 "Design system" 섹션 규칙만 갱신하세요.
 
 ## plan.md 템플릿 구성
 
