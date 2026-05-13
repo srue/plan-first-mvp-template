@@ -50,6 +50,74 @@ MVP 빌드·배포가 끝나면 개발팀에 **세 가지**를 함께 전달하�
 
 개발팀은 plan.md를 먼저 읽고 코드를 검토합니다. 요구사항이 명확하므로 인수 시간이 크게 줄어듭니다.
 
+## 기존 리포에 적용하기
+
+GitHub의 **"Use this template"** 버튼은 **새 리포 생성 전용**입니다. 이미 존재하는 리포에는 직접 적용할 수 없으므로, 아래 세 방법 중 상황에 맞는 것을 선택하세요.
+
+### 방법 1. 필요한 파일만 복사 (가장 간단, 추천)
+
+기존 리포에 이미 코드가 있고 plan workflow + design system만 도입하고 싶을 때.
+
+```bash
+cd /path/to/existing-repo
+
+# 템플릿을 임시로 clone
+git clone --depth=1 https://github.com/srue/plan-first-mvp-template.git /tmp/pfmt
+
+# 필요한 것만 복사 (기존 README/CLAUDE.md는 덮어쓰기 주의)
+cp -R /tmp/pfmt/.claude .
+cp -R /tmp/pfmt/design-system .
+cp -R /tmp/pfmt/docs .
+cp /tmp/pfmt/CLAUDE.md .         # 기존 CLAUDE.md가 있으면 머지하세요
+
+# 정리
+rm -rf /tmp/pfmt
+
+git add .claude design-system docs CLAUDE.md
+git commit -m "chore: adopt plan-first-mvp-template (design system + plan workflow)"
+git push
+```
+
+> ⚠️ 같은 이름의 파일이 있으면 덮어쓰기됩니다. 특히 `CLAUDE.md`, `README.md`는 미리 백업하거나 수동 머지하세요.
+
+### 방법 2. Git history까지 합치기 (`--allow-unrelated-histories`)
+
+템플릿 commit history를 보존하고 **앞으로 템플릿 업데이트도 받고 싶을 때**.
+
+```bash
+cd /path/to/existing-repo
+git remote add template https://github.com/srue/plan-first-mvp-template.git
+git fetch template
+git merge template/main --allow-unrelated-histories
+# 충돌 해결 후
+git commit
+git push
+
+# 일회성이면 remote 제거, 계속 동기화하려면 유지
+git remote remove template
+```
+
+이후 템플릿이 업데이트되면 `git fetch template && git merge template/main`으로 동기화 가능.
+
+**장점**: 양방향 동기화 가능. **단점**: 충돌 해결 필요, history가 두 갈래로 보임.
+
+### 방법 3. `degit` (history 없이 파일만)
+
+```bash
+npx degit srue/plan-first-mvp-template existing-repo-folder --force
+```
+
+git history 없이 파일만 가져옴. 깔끔하지만 기존 파일을 덮어씀 — **빈 폴더에서만 사용 권장**.
+
+### 어떤 방법을 쓸까
+
+| 기존 리포 상태 | 추천 |
+|---|---|
+| 빈 리포거나 거의 빈 상태 | **방법 1** — 가장 깔끔 |
+| 이미 코드가 많음 + plan/design system만 추가 | **방법 1** — 충돌 위험 최소 |
+| 템플릿 업데이트를 주기적으로 받고 싶음 | **방법 2** — remote + merge |
+| 새 폴더에 깨끗이 부어넣고 싶음 | **방법 3** — degit |
+
 ## 폴더 구조
 
 ```
@@ -103,3 +171,6 @@ A. Decision Log에 새 행을 추가하세요. **이전 결정은 삭제하지 �
 
 **Q. Claude가 plan을 자동 저장하지 않으면?**
 A. `.claude/settings.json`이 있는지 확인하고, 없으면 이 템플릿에서 다시 복사하세요. 이미 진행 중인 세션이라면 `/hooks` 명령으로 hook을 reload하거나 Claude Code를 재시작하세요.
+
+**Q. 이미 만들어 놓은 기존 리포에도 적용할 수 있나요?**
+A. "Use this template" 버튼은 새 리포 전용이지만, 기존 리포에는 위 [기존 리포에 적용하기](#기존-리포에-적용하기) 섹션의 세 가지 방법으로 도입할 수 있습니다.
