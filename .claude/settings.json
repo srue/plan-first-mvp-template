@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "ExitPlanMode",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"PostToolUse\",\"additionalContext\":\"승인된 plan을 docs/plans/<feature-slug>/plan.md로 옮기세요. 형식은 docs/plans/_template.md를 따릅니다. 섹션 매핑 — Context → Why + TL;DR, Approach → Technical Approach, 테스트 케이스 → Test Plan, 사용자 결정 → Decision Log (append-only). slug가 명확하면 바로 진행하고, 불명확하면 사용자에게 한 번만 짧은 슬러그를 확인하세요. ~/.claude/plans/*.md는 working draft이며, docs/plans/ 쪽이 팀 공유 정본입니다.\"}}'"
+          }
+        ]
+      }
+    ]
+  }
+}
